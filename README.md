@@ -23,7 +23,7 @@ npm.cmd run build
 npm.cmd test
 ```
 
-Playwright starts a production server on port 3100. `PLAYWRIGHT_BASE_URL` can point to an already running local review server. Set `CAPTURE_PREVIEW_SCREENSHOTS=1` to attach desktop and mobile captures to the Playwright run.
+Playwright starts a production server on port 3100. `PLAYWRIGHT_BASE_URL` can point to an already running local review server. Set `CAPTURE_PREVIEW_SCREENSHOTS=1` to write desktop and mobile captures to `test-results/`.
 
 ## Pages
 
