@@ -1,6 +1,7 @@
 import type { NextConfig } from 'next';
 
 const config: NextConfig = {
+  agentRules: false,
   devIndicators: false,
   // Keep canonical and robots metadata in the initial HTML head.
   htmlLimitedBots: /.*/,
