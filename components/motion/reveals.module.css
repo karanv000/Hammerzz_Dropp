@@ -1,0 +1,52 @@
+.opening {
+  position: relative;
+}
+
+.openingRule {
+  position: absolute;
+  inset-inline-start: var(--page-gutter, 1.5rem);
+  inset-block-end: 0;
+  inline-size: clamp(3rem, 7vw, 6rem);
+  block-size: 3px;
+  background-color: var(--accent, #ff533b);
+  transform-origin: left center;
+  pointer-events: none;
+}
+
+.lineup :global(.motion-card)::before {
+  content: '';
+  position: absolute;
+  inset-inline-start: -1px;
+  inset-block-start: -1px;
+  inline-size: 2.5rem;
+  block-size: 2px;
+  background-color: var(--accent, #ff533b);
+  pointer-events: none;
+  transform-origin: left center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .lineup :global(.motion-card)::before {
+    transform: scaleX(0.12);
+  }
+
+  .lineup[data-in-view='true'] :global(.motion-card)::before {
+    transform: scaleX(1);
+    transition: transform 260ms cubic-bezier(0.2, 0.75, 0.25, 1);
+  }
+
+  .lineup li:nth-child(2) :global(.motion-card)::before {
+    transition-delay: 50ms;
+  }
+
+  .lineup li:nth-child(n+3) :global(.motion-card)::before {
+    transition-delay: 100ms;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Override the decorative inline transform even before hydration. */
+  .openingRule {
+    transform: none !important;
+  }
+}

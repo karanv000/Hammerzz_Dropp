@@ -1,0 +1,23 @@
+@media (prefers-reduced-motion: no-preference) {
+  .motion-pressable,
+  .motion-card {
+    transition: background-color 140ms ease-out, border-color 140ms ease-out;
+  }
+
+  .motion-pressable svg,
+  .motion-card svg {
+    transition: translate 140ms ease-out;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .motion-pressable:hover svg,
+    .motion-card:hover svg {
+      translate: 2px -2px;
+    }
+  }
+
+  .motion-pressable:active svg,
+  .motion-card:active svg {
+    translate: 1px -1px;
+  }
+}
