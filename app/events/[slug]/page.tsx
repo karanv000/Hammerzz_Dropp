@@ -31,7 +31,7 @@ export default async function EventPage({ params }: Props) {
           <div><dt>Date</dt><dd><time dateTime={event.startDate}>{formatEventDate(event.startDate, { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}</time></dd></div>
           <div><dt>Start time</dt><dd>{eventTime(event)}</dd></div>
           {event.endDate && <div><dt>Ends</dt><dd><time dateTime={event.endDate}>{formatEventDate(event.endDate)}</time></dd></div>}
-          {event.previousStartDate && <div><dt>Original date</dt><dd>{formatEventDate(event.previousStartDate, { day: 'numeric', month: 'long', year: 'numeric' })}</dd></div>}
+          {event.previousStartDate && <div><dt>Original date</dt><dd><time dateTime={event.previousStartDate}>{formatEventDate(event.previousStartDate)}</time></dd></div>}
           <div><dt>Venue</dt><dd><Link href="/visit">{venue.name}, {venue.locality}<Arrow diagonal /></Link></dd></div>
           {event.performer && <div><dt>Performer</dt><dd>{event.performer}</dd></div>}
           {event.minimumAge !== undefined && <div><dt>Age requirement</dt><dd>{event.minimumAge}+</dd></div>}
