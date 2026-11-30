@@ -13,7 +13,7 @@ $env:NEXT_TELEMETRY_DISABLED = '1'
 npm.cmd run dev
 ```
 
-Open `http://127.0.0.1:3000` on this computer. For a production-mode review, run `npm.cmd run build` followed by `npm.cmd start` in place of the development command. The scripts bind to loopback for local review. When using a different port, set `PREVIEW_ORIGIN` to the matching loopback origin before building and starting. The default canonical origin is `http://127.0.0.1:3000`.
+Open `http://127.0.0.1:3000` on this computer. For a production-mode review, run `npm.cmd run build` followed by `npm.cmd start` in place of the development command. The scripts bind to loopback for local review. If you want a different canonical origin, set `PREVIEW_ORIGIN` to a loopback origin when building. The canonical origin is fixed for the build and defaults to `http://127.0.0.1:3000`.
 
 ```powershell
 npx.cmd playwright install chromium

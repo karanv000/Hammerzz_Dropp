@@ -3,6 +3,8 @@ import type { NextConfig } from 'next';
 const config: NextConfig = {
   agentRules: false,
   devIndicators: false,
+  // Pin one origin at build time for static and on-demand metadata alike.
+  env: { PREVIEW_ORIGIN: process.env.PREVIEW_ORIGIN ?? 'http://127.0.0.1:3000' },
   // Keep canonical and robots metadata in the initial HTML head.
   htmlLimitedBots: /.*/,
   poweredByHeader: false,
