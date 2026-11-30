@@ -47,6 +47,7 @@ test('simultaneous duplicate sandbox requests share a reference and reject confl
   expect(duplicate).toMatchObject({ status: 'accepted', reference: first.reference });
 
   const conflicting = await request.post('/api/booking', { data: { ...data, partySize: 3 } });
+  expect(conflicting.status()).toBe(409);
   expect((await conflicting.json()).status).toBe('conflict');
   const replay = await request.post('/api/booking', { data });
   expect((await replay.json()).reference).toBe(first.reference);
@@ -55,8 +56,10 @@ test('simultaneous duplicate sandbox requests share a reference and reject confl
 test('the sandbox retry scenario fails once and then returns a stable result', async ({ request }) => {
   const data = { ...selection(), scenario: 'retry' };
   const failed = await request.post('/api/booking', { data });
+  expect(failed.status()).toBe(503);
   expect((await failed.json()).status).toBe('retry');
   const successful = await request.post('/api/booking', { data });
+  expect(successful.status()).toBe(200);
   const result = await successful.json();
   expect(result).toMatchObject({ status: 'accepted', reference: expect.any(String) });
   const replay = await request.post('/api/booking', { data });
@@ -66,6 +69,7 @@ test('the sandbox retry scenario fails once and then returns a stable result', a
 test('invalid event and party selections never receive a sandbox reference', async ({ request }) => {
   for (const invalid of [{ partySize: 0 }, { event: 'unknown-fixture-slug' }]) {
     const response = await request.post('/api/booking', { data: { ...selection(), ...invalid } });
+    expect(response.status()).toBe(400);
     expect(await response.json()).toMatchObject({ status: 'invalid' });
   }
 });
