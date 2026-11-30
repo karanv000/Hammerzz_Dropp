@@ -328,3 +328,7 @@
   .sectionHead { align-items: flex-start; flex-direction: column; gap: 0; }
   .ticket { grid-template-columns: 45px minmax(0, 1fr) 22px; gap: 7px; }
 }
+
+@media (max-width: 360px) {
+  .intro h1 { font-size: 16.7vw; }
+}
