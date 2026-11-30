@@ -7,6 +7,7 @@ import '@fontsource/barlow-condensed/latin-900.css';
 import '@fontsource-variable/inter';
 import '@fontsource/ibm-plex-mono/latin-400.css';
 import './globals.css';
+import '@/components/motion/feedback.css';
 import { previewOrigin, venue } from '@/lib/content';
 
 export const metadata: Metadata = {
