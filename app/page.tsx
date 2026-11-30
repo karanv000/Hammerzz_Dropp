@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/structured-data/JsonLd';
 import { faqGraph, pageMetadata, partitionEvents } from '@/lib/content';
 
 export const metadata = pageMetadata({
-  title: 'Nightlife in Vagator, Goa',
+  title: 'D-DROPP by Hammerzz | Nightlife in Vagator, Goa',
   description: 'Explore the lineup at D-DROPP by Hammerzz, a nightlife venue in Vagator, Goa, and plan your visit.',
   path: '/',
 });
