@@ -235,10 +235,7 @@ test('enhanced pages fit the viewport and render without uncaught client errors'
       .toBeLessThanOrEqual(1);
     if (process.env.CAPTURE_PREVIEW_SCREENSHOTS === '1') {
       const name = path === '/' ? 'home' : path.replace(/^\//, '').replaceAll('/', '-');
-      await testInfo.attach(name, {
-        body: await page.screenshot({ fullPage: true, animations: 'disabled' }),
-        contentType: 'image/png',
-      });
+      await page.screenshot({ path: testInfo.outputPath(name + '.png'), fullPage: true, animations: 'disabled' });
     }
   }
   expect(errors).toEqual([]);
