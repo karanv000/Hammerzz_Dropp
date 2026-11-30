@@ -2,6 +2,8 @@ import type { NextConfig } from 'next';
 
 const config: NextConfig = {
   devIndicators: false,
+  // Keep canonical and robots metadata in the initial HTML head.
+  htmlLimitedBots: /.*/,
   poweredByHeader: false,
   async headers() {
     return [{
