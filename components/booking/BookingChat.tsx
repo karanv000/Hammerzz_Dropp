@@ -26,11 +26,11 @@ function readReply(data: unknown): BookingResult {
   throw new Error('Unexpected sandbox response');
 }
 
-function Conversation({ choices, selected }: ReturnType<typeof getBookingOptions>) {
+function Conversation({ choices, selected, selectedType }: ReturnType<typeof getBookingOptions>) {
   const [step, setStep] = useState(0);
   const [event, setEvent] = useState(selected.value);
   const [partySize, setPartySize] = useState(2);
-  const [type, setType] = useState<ReservationType>('entry');
+  const [type, setType] = useState<ReservationType>(selectedType);
   const [scenario, setScenario] = useState<BookingScenario>('available');
   const [reply, setReply] = useState<BookingResult>();
   const [pending, setPending] = useState(false);
@@ -66,7 +66,7 @@ function Conversation({ choices, selected }: ReturnType<typeof getBookingOptions
     requestId.current = '';
     setEvent(selected.value);
     setPartySize(2);
-    setType('entry');
+    setType(selectedType);
     setScenario('available');
     move(0);
   }
@@ -83,7 +83,7 @@ function Conversation({ choices, selected }: ReturnType<typeof getBookingOptions
       }
       const selection: BookingSelection = { event, partySize, type, scenario, requestId: requestId.current };
       const response = await fetch('/api/booking', {
-        method: 'POST', credentials: 'omit', cache: 'no-store', redirect: 'error',
+        method: 'POST', credentials: 'same-origin', cache: 'no-store', redirect: 'error',
         headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(selection),
         signal: AbortSignal.timeout(15000),
       });
@@ -145,5 +145,5 @@ function Conversation({ choices, selected }: ReturnType<typeof getBookingOptions
 
 export function BookingChat(props: BookingProps) {
   const config = getBookingOptions(props);
-  return <Conversation key={config.selected.value} {...config} />;
+  return <Conversation key={`${config.selected.value}:${config.selectedType}`} {...config} />;
 }

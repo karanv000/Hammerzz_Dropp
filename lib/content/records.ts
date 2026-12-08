@@ -16,6 +16,21 @@ export const venue: VenueRecord = {
   addressSource: { url: 'https://book.livefiesta.com/event/madmen-live-at-d-dropp-hammerzz', verifiedOn },
 };
 
+export const venueWhatsApp = {
+  phone: '919112227782',
+  source: { url: 'https://www.instagram.com/p/DgW9L0nxd-x/', verifiedOn },
+};
+
+export const venueGoogleMaps = {
+  url: 'https://www.google.com/maps?cid=11620326536129209088',
+  verifiedOn,
+};
+
+const districtEntry = {
+  ticketRequired: true,
+  acceptedId: ['Aadhaar', 'PAN card', 'driving licence', 'passport'],
+} as const;
+
 // Listings agree on start times. Their published durations or end times differ.
 const lineup: EventRecord[] = [
   {
@@ -40,6 +55,7 @@ const lineup: EventRecord[] = [
     artwork: 'madmen',
     performer: 'MADMEN',
     minimumAge: 21,
+    entry: districtEntry,
     source: { url: 'https://www.district.in/events/madmen-live-at-ddropp-hammerzz-dec6-2026-buy-tickets', verifiedOn },
   },
   {
@@ -51,6 +67,7 @@ const lineup: EventRecord[] = [
     status: 'scheduled',
     artwork: 'nye',
     minimumAge: 21,
+    entry: districtEntry,
     source: { url: 'https://www.district.in/events/nye-2027-the-biggest-new-year-eve-at-ddropp-dec31-2026-buy-tickets', verifiedOn },
   },
 ];
@@ -72,7 +89,7 @@ export const faqs: Faq[] = [
   },
   {
     question: 'What do I need for entry?',
-    answer: 'Open your event page for its listed age limit. Check the organiser’s listing for accepted ID, ticket terms and entry arrangements before you travel.',
+    answer: 'Open your event page for its age limit and any published ID or ticket requirements. Check the organiser’s listing for the latest entry rules before travelling.',
   },
   {
     question: 'Can I reserve a table here?',

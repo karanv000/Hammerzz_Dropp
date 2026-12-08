@@ -11,7 +11,7 @@ export default async function EventsPage() {
   const { upcoming, past } = partitionEvents();
   return <main id="main-content" tabIndex={-1}>
     <div className={styles.page}>
-      <PageIntro title="THE LINEUP" eyebrow="Events / Vagator, Goa"><p>Dates, times and details for nights at D-DROPP by Hammerzz.</p></PageIntro>
+      <PageIntro title="The lineup"><p>Dates, times and details for nights at D-DROPP by Hammerzz in Vagator, Goa.</p></PageIntro>
       <section className={styles.innerSection} aria-labelledby="upcoming-events"><h2 className={styles.subheading} id="upcoming-events">Upcoming events</h2>
         {upcoming.length ? <LineupReveal><TicketList records={upcoming} /></LineupReveal> : <p className={styles.empty}>The next dates are yet to be announced.</p>}
       </section>

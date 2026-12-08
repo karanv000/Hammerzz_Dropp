@@ -51,6 +51,15 @@ export function validateEvent(value: unknown): EventRecord {
   if (value.minimumAge !== undefined && (typeof value.minimumAge !== 'number' || !Number.isSafeInteger(value.minimumAge) || value.minimumAge < 0)) {
     throw new Error('Invalid event minimumAge.');
   }
+  if (value.entry !== undefined) {
+    if (!record(value.entry)) throw new Error('Invalid entry details.');
+    const { ticketRequired, acceptedId } = value.entry;
+    if (ticketRequired === undefined && acceptedId === undefined) throw new Error('Provide a published entry detail.');
+    if (ticketRequired !== undefined && typeof ticketRequired !== 'boolean') throw new Error('Invalid ticket requirement.');
+    if (acceptedId !== undefined && (!Array.isArray(acceptedId) || !acceptedId.length || !acceptedId.every(filled))) {
+      throw new Error('Accepted IDs must be a nonempty list of names.');
+    }
+  }
   if (value.performer !== undefined && !filled(value.performer)) throw new Error('Invalid performer.');
   if (value.sample !== undefined && value.sample !== true) throw new Error('Invalid event sample flag.');
   if ((value.source !== undefined || value.sample !== true) && !validSource(value.source)) {

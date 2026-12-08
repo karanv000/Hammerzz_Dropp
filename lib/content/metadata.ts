@@ -1,6 +1,6 @@
 import type { Metadata } from 'next';
 import type { EventRecord, EventStatus } from '../contracts';
-import { faqs, venue } from './records';
+import { faqs, venue, venueGoogleMaps } from './records';
 
 function localPreviewOrigin(value?: string) {
   const fallback = 'http://127.0.0.1:3000';
@@ -60,7 +60,7 @@ function nightclub() {
 }
 
 export function venueGraph() {
-  return { '@context': 'https://schema.org', ...nightclub() };
+  return { '@context': 'https://schema.org', ...nightclub(), hasMap: venueGoogleMaps.url };
 }
 
 const schemaStatus: Record<EventStatus, string> = {

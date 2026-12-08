@@ -1,5 +1,6 @@
 import Link from 'next/link';
 import type { ReactNode } from 'react';
+import { SpringLink, TicketCue } from '@/components/motion';
 import { eventPath, eventState, faqs, formatEventDate, venue } from '@/lib/content';
 import type { EventRecord } from '@/lib/contracts';
 import styles from './editorial.module.css';
@@ -12,12 +13,9 @@ export function Arrow({ diagonal = false }: { diagonal?: boolean }) {
   );
 }
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className={styles.eyebrow}><span aria-hidden="true" />{children}</p>;
-}
-
-export function ActionLink({ href, children, secondary = false }: { href: string; children: ReactNode; secondary?: boolean }) {
-  return <Link className={`${styles.action} ${secondary ? styles.secondary : styles.primary} motion-pressable`} href={href}>{children}<Arrow diagonal /></Link>;
+export function ActionLink({ href, children, secondary = false, spring = false }: { href: string; children: ReactNode; secondary?: boolean; spring?: boolean }) {
+  const Component = spring ? SpringLink : Link;
+  return <Component className={`${styles.action} ${secondary ? styles.secondary : styles.primary} motion-pressable`} href={href}>{children}<Arrow diagonal /></Component>;
 }
 
 export function TextLink({ href, children }: { href: string; children: ReactNode }) {
@@ -40,7 +38,7 @@ export function EventArtwork({ event }: { event: EventRecord }) {
 export function TicketList({ records }: { records: EventRecord[] | readonly EventRecord[] }) {
   return <ul className={styles.tickets}>
     {records.map(event => (
-      <li key={event.slug}>
+      <TicketCue key={event.slug}>
         <Link className={`${styles.ticket} motion-card`} href={eventPath(event)}>
           <span className={styles.ticketDate} aria-hidden="true">
             <span>{formatEventDate(event.startDate, { month: 'short' })}</span>
@@ -55,25 +53,25 @@ export function TicketList({ records }: { records: EventRecord[] | readonly Even
           </span>
           <span className={styles.ticketSide}><span>{statusText(event)}</span><span className={styles.ticketArrow}><Arrow diagonal /></span></span>
         </Link>
-      </li>
+      </TicketCue>
     ))}
   </ul>;
 }
 
-export function PageIntro({ eyebrow, title, children }: { eyebrow: string; title: string; children: ReactNode }) {
-  return <div className={styles.intro}><Eyebrow>{eyebrow}</Eyebrow><h1>{title}<i>.</i></h1><div className={styles.introText}>{children}</div></div>;
+export function PageIntro({ title, children }: { title: string; children: ReactNode }) {
+  return <div className={styles.intro}><h1>{title}<i>.</i></h1><div className={styles.introText}>{children}</div></div>;
 }
 
 export function FaqSection() {
   return <section className={`${styles.section} ${styles.faq}`} aria-labelledby="faq-title">
-    <div><Eyebrow>Before you go</Eyebrow><h2 className={styles.sectionTitle} id="faq-title">THE FAQ<i>.</i></h2></div>
+    <h2 className={styles.sectionTitle} id="faq-title">The FAQ<i>.</i></h2>
     <div className={styles.questions}>{faqs.map(faq => <details key={faq.question}><summary>{faq.question}<span aria-hidden="true" /></summary><p>{faq.answer}</p></details>)}</div>
   </section>;
 }
 
 export function VisitBand() {
   return <section className={styles.visitBand} aria-labelledby="visit-band-heading">
-    <div><Eyebrow>{venue.locality}, {venue.region}</Eyebrow><h2 id="visit-band-heading">FIND US<i>.</i></h2></div>
+    <div><h2 id="visit-band-heading">Find us<i>.</i></h2><p>{venue.locality}, {venue.region}</p></div>
     <ActionLink href="/visit" secondary>Plan your visit</ActionLink>
   </section>;
 }

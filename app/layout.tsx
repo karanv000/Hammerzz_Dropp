@@ -1,47 +1,40 @@
 import type { Metadata, Viewport } from 'next';
+import Image from 'next/image';
 import Link from 'next/link';
 import type { ReactNode } from 'react';
-import '@fontsource/barlow-condensed/latin-700.css';
-import '@fontsource/barlow-condensed/latin-800.css';
-import '@fontsource/barlow-condensed/latin-900.css';
-import '@fontsource-variable/inter';
-import '@fontsource/ibm-plex-mono/latin-400.css';
+import '@fontsource/barlow-condensed/600.css';
+import '@fontsource/barlow-condensed/700.css';
+import '@fontsource-variable/zalando-sans';
+import '@fontsource/unbounded/latin-900.css';
 import './globals.css';
 import '@/components/motion/feedback.css';
 import { previewOrigin, venue } from '@/lib/content';
+import { clubLogo } from '@/lib/content/club-media';
+import { IslandNavigation } from '@/components/site/IslandNavigation';
+import { WhatsAppLink } from '@/components/site/WhatsAppLink';
+import { PointerHalo } from '@/components/motion/StageInteraction';
 
 export const metadata: Metadata = {
   metadataBase: new URL(previewOrigin),
   title: { default: 'D-DROPP by Hammerzz · Vagator, Goa', template: '%s · D-DROPP by Hammerzz' },
   description: venue.description,
   robots: { index: false, follow: false, noarchive: true },
-  icons: { icon: '/icon.png' },
+  icons: { icon: clubLogo },
 };
 
-export const viewport: Viewport = { themeColor: '#100e0f', colorScheme: 'dark' };
+export const viewport: Viewport = { themeColor: '#090909', colorScheme: 'dark' };
 
 function Wordmark() {
-  return <>
-    <span className="wordmark-main">D-DROPP<span aria-hidden="true">.</span></span>
-    <span className="wordmark-sub">BY HAMMERZZ</span>
-  </>;
+  return <span className="wordmark-frame">
+    <Image alt="" src={clubLogo} width={150} height={150} unoptimized />
+  </span>;
 }
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en-IN">
       <body>
-        <a className="skip-link" href="#main-content">Skip to content</a>
-        <header className="site-header">
-          <div className="site-header-inner">
-            <Link className="wordmark" href="/" aria-label="D-DROPP by Hammerzz home"><Wordmark /></Link>
-            <nav aria-label="Main navigation" className="site-nav">
-              <Link href="/events">Events</Link>
-              <Link href="/visit">Visit</Link>
-              <Link className="nav-reserve" href="/reservations">Reserve <span aria-hidden="true">↗</span></Link>
-            </nav>
-          </div>
-        </header>
+        <IslandNavigation><Wordmark /></IslandNavigation>
         {children}
         <footer className="site-footer">
           <div className="footer-inner">
@@ -55,9 +48,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
               <Link href="/reservations">Reservations</Link>
               <a href={venue.instagramUrl} rel="noreferrer">Instagram <span aria-hidden="true">↗</span></a>
             </nav>
-            <p className="footer-preview"><span aria-hidden="true" /> Private review preview</p>
+            <div className="footer-preview">
+              <p><span aria-hidden="true" /> Review preview</p>
+            </div>
           </div>
         </footer>
+        <WhatsAppLink floating />
+        <PointerHalo />
       </body>
     </html>
   );

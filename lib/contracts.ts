@@ -19,6 +19,10 @@ export type EventRecord = {
   sample?: true;
   performer?: string;
   minimumAge?: number;
+  entry?: {
+    ticketRequired?: boolean;
+    acceptedId?: readonly string[];
+  };
 };
 
 export type Faq = { question: string; answer: string };

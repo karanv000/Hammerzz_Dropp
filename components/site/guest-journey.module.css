@@ -1,0 +1,226 @@
+.introGrid, .planGrid, .locationGrid {
+  display: grid;
+  align-items: center;
+  gap: clamp(24px, 5vw, 72px);
+}
+
+.introGrid h2 { max-width: 15ch; }
+
+.lede {
+  margin-top: 16px;
+  max-width: 45ch;
+  color: var(--muted);
+  font-size: clamp(15px, 1.32vw, 18px);
+  line-height: 1.65;
+}
+
+.photo {
+  min-width: 0;
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+}
+
+.photoWindow {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 3 / 2;
+}
+
+.photo .photoWindow img { height: 100%; object-fit: cover; }
+
+.photo figcaption a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 5px;
+  min-height: 44px;
+  padding: 8px clamp(9px, 2vw, 17px);
+  color: var(--foreground);
+  font-size: clamp(11px, 1.35vw, 14px);
+}
+
+.photo figcaption a:hover, .reservationCard:hover { color: var(--accent); }
+.photo figcaption svg { flex: none; color: var(--accent); width: 15px; height: 15px; }
+
+.galleryPreview {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  cursor: zoom-in;
+}
+
+.galleryPreview:focus-visible { outline-offset: -4px; }
+
+.expand {
+  position: absolute;
+  right: 8px;
+  bottom: 8px;
+  display: grid;
+  place-items: center;
+  width: 34px;
+  aspect-ratio: 1;
+  color: var(--accent);
+}
+
+.expand svg { filter: drop-shadow(0 1px 2px #000c); }
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) {
+  .galleryPreview img { transition: transform 240ms cubic-bezier(.2, .75, .25, 1); }
+  .galleryPreview:hover img { transform: scale(1.045); }
+}
+
+.galleryBand, .locationBand {
+  border-block: 1px solid var(--line);
+  background: var(--chrome);
+}
+
+.galleryBand {
+  background: radial-gradient(ellipse at 49% 52%, var(--surface) 0%, var(--background) 66%);
+}
+
+.collage {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  column-gap: 7px;
+}
+
+.collageCopy {
+  position: relative;
+  z-index: 2;
+  grid-area: 2 / 1 / 3 / -1;
+  margin-block: -10px 26px;
+  text-align: center;
+  pointer-events: none;
+}
+
+.collageTitle {
+  color: var(--foreground);
+  font: 900 clamp(1.37rem, 6.25vw, 4.8rem)/1.01 var(--font-poster);
+  letter-spacing: -.076em;
+  text-transform: uppercase;
+  text-shadow: 0 4px 34px #090909, 0 2px 8px #090909ad;
+}
+
+.collageTitle span { display: block; margin-block-start: .07em; }
+
+.collageCopy p {
+  max-inline-size: 36ch;
+  margin: clamp(17px, 2.4vw, 34px) auto 0;
+  color: var(--foreground);
+  font-size: clamp(.92rem, 1.45vw, 1.25rem);
+  line-height: 1.5;
+  text-shadow: 0 2px 12px #090909, 0 0 8px #090909;
+}
+
+.collageTile {
+  --tile-drift: 14px;
+  position: relative;
+  z-index: 1;
+  min-width: 0;
+  align-self: start;
+  rotate: var(--tile-angle, 0deg);
+  translate: 0 calc(var(--collage-drift, 0) * var(--tile-drift));
+  box-shadow: 0 16px 36px #0008;
+}
+
+.collageTile:focus-within { z-index: 3; }
+.collageTile img { aspect-ratio: 4 / 3; object-fit: cover; }
+.collageTile[data-collage-tile='0'] { --tile-angle: -5deg; grid-area: 1 / 1 / 2 / 8; }
+.collageTile[data-collage-tile='1'] { --tile-angle: -2.5deg; --tile-drift: -18px; grid-area: 3 / 3 / 4 / 10; }
+.collageTile[data-collage-tile='2'] { --tile-angle: 5deg; --tile-drift: 10px; grid-area: 1 / 8 / 2 / 13; margin-block-start: 34px; }
+.collageTile[data-collage-tile='2'] img { aspect-ratio: 1; }
+.collageTile figcaption a { font-weight: 600; }
+
+.collageFooter {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px 18px;
+  border-top: 1px solid var(--line);
+  padding-block-start: 9px;
+  margin-block-start: clamp(31px, 4.3vw, 58px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .collageTile { translate: none; }
+}
+
+.reservationOptions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2vw, 22px);
+}
+
+.credit {
+  color: var(--muted);
+  font-size: .8125rem;
+  line-height: 1.6;
+}
+
+.reservationCard {
+  display: grid;
+  gap: 12px;
+  align-content: space-between;
+  border: 1px solid var(--line);
+  border-top-color: var(--accent);
+  background: var(--surface);
+  padding: clamp(14px, 2.2vw, 28px);
+}
+
+.reservationCard:hover { background: var(--surface-raised); }
+
+.reservationCard strong {
+  font: 600 clamp(1.8rem, 3.4vw, 2.9rem)/1.06 var(--font-display);
+}
+
+.reservationCard span {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 6px;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.4;
+}
+
+.reservationCard svg { flex: none; color: var(--accent); }
+
+.locationBand { border-bottom: 0; }
+.locationGrid { row-gap: 22px; }
+.locationGrid address { color: var(--muted); font-size: 1rem; font-style: normal; line-height: 1.65; }
+.locationActions { display: grid; justify-items: start; gap: 10px; }
+
+@media (min-width: 760px) {
+  .introGrid { grid-template-columns: minmax(0, .85fr) minmax(0, 1.15fr); }
+  .planGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .locationGrid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }
+  .collage {
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr;
+    min-block-size: clamp(545px, 51vw, 760px);
+  }
+  .collageCopy { grid-area: 1 / 1; margin: 0; place-self: center; }
+  .collageTitle { font-size: clamp(3.1rem, 6.6vw, 6.25rem); }
+  .collageTile {
+    position: absolute;
+    inline-size: var(--tile-width);
+    inset-inline-start: var(--tile-left);
+    inset-block: var(--tile-top, auto) var(--tile-bottom, auto);
+  }
+  .collageTile[data-collage-tile] { grid-area: auto; margin: 0; }
+  .collageTile[data-collage-tile='0'] { --tile-width: 27%; --tile-left: 3%; --tile-top: 11%; --tile-drift: -61px; }
+  .collageTile[data-collage-tile='1'] { --tile-width: 21%; --tile-left: 19%; --tile-bottom: 6%; --tile-drift: 36px; }
+  .collageTile[data-collage-tile='2'] { --tile-width: 24%; --tile-left: 72%; --tile-top: 30%; --tile-drift: 57px; }
+  .collageTile[data-collage-tile='2'] img { aspect-ratio: 5 / 6; object-position: 51% 41%; }
+  .collageFooter { margin-block-start: 0; }
+}
